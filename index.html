@@ -1,0 +1,1586 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Latihan ASAS Informatika — Kelas X (40 Soal)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  
+  <!-- KaTeX CSS & JS untuk merender simbol dan rumus jika diperlukan -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+
+  <style>
+    :root {
+      --bg: #f4f1ea;
+      --surface: #fffdf9;
+      --surface-alt: #ece7dc;
+      --ink: #182026;
+      --muted: #596570;
+      --line: #d8d1c3;
+      --accent: #0f6e5c;
+      --accent-soft: #e3f3ef;
+      --warn: #b45309;
+      --warn-soft: #fef3c7;
+      --ok: #15803d;
+      --ok-bg: #dcfce7;
+      --ok-border: #86efac;
+      --err: #b91c1c;
+      --err-bg: #fee2e2;
+      --err-border: #fca5a5;
+      --radius-lg: 18px;
+      --radius-md: 12px;
+      --radius-sm: 8px;
+      --shadow: 0 10px 30px rgba(24, 32, 38, 0.06);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      background:
+        radial-gradient(circle at 12% 8%, rgba(15, 110, 92, 0.08), transparent 42%),
+        radial-gradient(circle at 88% 15%, rgba(180, 83, 9, 0.07), transparent 38%),
+        var(--bg);
+      color: var(--ink);
+      line-height: 1.55;
+      min-height: 100vh;
+    }
+
+    .mono {
+      font-family: 'JetBrains Mono', monospace;
+    }
+
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      background: rgba(255, 253, 249, 0.9);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--line);
+    }
+
+    .topbar-inner {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 14px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .brand-badge {
+      width: 42px;
+      height: 42px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, #1e40af, #0f6e5c);
+      color: #fff;
+      display: grid;
+      place-items: center;
+      font-weight: 800;
+      font-size: 1.05rem;
+      letter-spacing: -0.02em;
+    }
+
+    .brand h1 {
+      margin: 0;
+      font-size: 1.05rem;
+      font-weight: 800;
+      letter-spacing: -0.015em;
+    }
+
+    .brand p {
+      margin: 2px 0 0;
+      font-size: 0.78rem;
+      color: var(--muted);
+    }
+
+    .score-hud {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .hud-pill {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-md);
+      padding: 7px 13px;
+      display: flex;
+      align-items: baseline;
+      gap: 7px;
+      font-size: 0.84rem;
+    }
+
+    .hud-pill span {
+      color: var(--muted);
+      font-size: 0.75rem;
+    }
+
+    .hud-pill strong {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.98rem;
+    }
+
+    .score-100 {
+      background: var(--accent-soft);
+      border-color: #99d5c8;
+    }
+
+    .score-100 strong {
+      color: var(--accent);
+      font-size: 1.08rem;
+    }
+
+    .container {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 24px 20px 64px;
+    }
+
+    .progress-strip {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-lg);
+      padding: 16px 20px;
+      box-shadow: var(--shadow);
+      margin-bottom: 20px;
+    }
+
+    .progress-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.85rem;
+      color: var(--muted);
+      margin-bottom: 10px;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .progress-bar-track {
+      height: 10px;
+      background: var(--surface-alt);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .progress-bar-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, #1e40af, #0f6e5c);
+      transition: width 0.3s ease;
+      border-radius: 999px;
+    }
+
+    .filter-bar {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      padding-bottom: 4px;
+      margin-bottom: 20px;
+      scrollbar-width: thin;
+    }
+
+    .filter-btn {
+      border: 1px solid var(--line);
+      background: var(--surface);
+      color: var(--ink);
+      padding: 8px 14px;
+      border-radius: 999px;
+      font-family: inherit;
+      font-size: 0.82rem;
+      font-weight: 600;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: all 0.18s ease;
+    }
+
+    .filter-btn:hover {
+      border-color: var(--accent);
+    }
+
+    .filter-btn.active {
+      background: var(--ink);
+      color: #fff;
+      border-color: var(--ink);
+    }
+
+    .main-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 295px;
+      gap: 22px;
+      align-items: start;
+    }
+
+    @media (max-width: 900px) {
+      .main-grid {
+        grid-template-columns: 1fr;
+      }
+      .nav-card {
+        position: static !important;
+      }
+    }
+
+    .question-card {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-lg);
+      padding: 24px;
+      box-shadow: var(--shadow);
+    }
+
+    .q-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 14px;
+    }
+
+    .q-badges {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+
+    .q-num {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: var(--accent);
+      background: var(--accent-soft);
+      padding: 4px 10px;
+      border-radius: var(--radius-sm);
+    }
+
+    .q-type {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.75rem;
+      font-weight: 600;
+      color: #1e40af;
+      background: #dbeafe;
+      padding: 4px 9px;
+      border-radius: var(--radius-sm);
+    }
+
+    .q-topic {
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--warn);
+      background: var(--warn-soft);
+      padding: 4px 10px;
+      border-radius: var(--radius-sm);
+    }
+
+    .q-prompt {
+      font-size: 1.06rem;
+      font-weight: 600;
+      margin: 0 0 18px;
+      color: var(--ink);
+      white-space: pre-line;
+    }
+
+    .options-list {
+      display: grid;
+      gap: 10px;
+    }
+
+    .option-btn {
+      width: 100%;
+      text-align: left;
+      background: var(--surface);
+      border: 1.5px solid var(--line);
+      border-radius: var(--radius-md);
+      padding: 13px 16px;
+      font-family: inherit;
+      font-size: 0.95rem;
+      color: var(--ink);
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      transition: border-color 0.16s ease, background 0.16s ease, transform 0.1s ease;
+    }
+
+    .option-btn:hover:not(:disabled) {
+      border-color: var(--accent);
+      background: #f7fbf9;
+    }
+
+    .option-btn:disabled {
+      cursor: default;
+    }
+
+    .opt-key {
+      font-family: 'JetBrains Mono', monospace;
+      font-weight: 600;
+      font-size: 0.84rem;
+      width: 26px;
+      height: 26px;
+      border-radius: 7px;
+      background: var(--surface-alt);
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+    }
+
+    .option-btn.correct {
+      background: var(--ok-bg);
+      border-color: var(--ok);
+      color: #0f3d20;
+    }
+
+    .option-btn.correct .opt-key {
+      background: var(--ok);
+      color: #fff;
+    }
+
+    .option-btn.wrong {
+      background: var(--err-bg);
+      border-color: var(--err);
+      color: #5c1010;
+    }
+
+    .option-btn.wrong .opt-key {
+      background: var(--err);
+      color: #fff;
+    }
+
+    .option-btn.dimmed {
+      opacity: 0.65;
+    }
+
+    .feedback-box {
+      margin-top: 18px;
+      padding: 15px 17px;
+      border-radius: var(--radius-md);
+      border: 1px solid transparent;
+      display: none;
+    }
+
+    .feedback-box.show {
+      display: block;
+      animation: fadeIn 0.2s ease;
+    }
+
+    .feedback-box.is-correct {
+      background: var(--ok-bg);
+      border-color: var(--ok-border);
+      color: #144324;
+    }
+
+    .feedback-box.is-wrong {
+      background: var(--err-bg);
+      border-color: var(--err-border);
+      color: #581212;
+    }
+
+    .feedback-title {
+      font-weight: 800;
+      font-size: 0.96rem;
+      margin-bottom: 5px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .feedback-desc {
+      margin: 0;
+      font-size: 0.92rem;
+      line-height: 1.65;
+    }
+
+    .q-footer {
+      margin-top: 22px;
+      padding-top: 16px;
+      border-top: 1px solid var(--line);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      border: 1px solid var(--line);
+      background: var(--surface);
+      color: var(--ink);
+      padding: 10px 16px;
+      border-radius: var(--radius-sm);
+      font-family: inherit;
+      font-size: 0.88rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .btn:hover:not(:disabled) {
+      background: var(--surface-alt);
+    }
+
+    .btn:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #fff;
+    }
+
+    .btn-primary:hover:not(:disabled) {
+      background: #0b5748;
+    }
+
+    .btn-danger-outline {
+      color: var(--err);
+      border-color: #fecaca;
+      background: #fff8f8;
+    }
+
+    .nav-card {
+      position: sticky;
+      top: 84px;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-lg);
+      padding: 16px;
+      box-shadow: var(--shadow);
+    }
+
+    .nav-card h2 {
+      margin: 0 0 10px;
+      font-size: 0.9rem;
+      font-weight: 700;
+    }
+
+    .q-grid {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 6px;
+      margin-bottom: 14px;
+      max-height: 330px;
+      overflow-y: auto;
+      padding-right: 2px;
+    }
+
+    .q-dot {
+      height: 32px;
+      border-radius: 7px;
+      border: 1px solid var(--line);
+      background: var(--surface);
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.76rem;
+      font-weight: 600;
+      cursor: pointer;
+      color: var(--ink);
+    }
+
+    .q-dot.current {
+      outline: 2px solid var(--ink);
+      outline-offset: 1px;
+    }
+
+    .q-dot.ans-ok {
+      background: var(--ok-bg);
+      border-color: var(--ok);
+      color: var(--ok);
+    }
+
+    .q-dot.ans-err {
+      background: var(--err-bg);
+      border-color: var(--err);
+      color: var(--err);
+    }
+
+    .legend {
+      display: grid;
+      gap: 6px;
+      font-size: 0.76rem;
+      color: var(--muted);
+      margin-bottom: 14px;
+    }
+
+    .legend-item {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .swatch {
+      width: 12px;
+      height: 12px;
+      border-radius: 3px;
+      border: 1px solid var(--line);
+    }
+
+    .summary-card {
+      margin-top: 24px;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-lg);
+      padding: 24px;
+      box-shadow: var(--shadow);
+      display: none;
+    }
+
+    .summary-card.show {
+      display: block;
+    }
+
+    .summary-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+      gap: 12px;
+      margin: 16px 0 20px;
+    }
+
+    .stat-box {
+      background: var(--surface-alt);
+      border-radius: var(--radius-md);
+      padding: 14px;
+    }
+
+    .stat-box small {
+      display: block;
+      color: var(--muted);
+      font-size: 0.78rem;
+    }
+
+    .stat-box strong {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 1.35rem;
+    }
+
+    .topic-breakdown {
+      display: grid;
+      gap: 8px;
+    }
+
+    .topic-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 10px 14px;
+      border-radius: var(--radius-sm);
+      background: #faf8f3;
+      border: 1px solid var(--line);
+      font-size: 0.86rem;
+      gap: 10px;
+    }
+
+    .katex {
+      font-size: 1.04em;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(4px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <div class="brand-badge">INF</div>
+        <div>
+          <h1>Latihan ASAS Informatika — Kelas X</h1>
+          <p>40 Soal Sesuai Kisi-Kisi • Pilihan Ganda • Skala Nilai 0–100</p>
+        </div>
+      </div>
+
+      <div class="score-hud">
+        <div class="hud-pill">
+          <span>Benar</span>
+          <strong id="hudCorrect">0/40</strong>
+        </div>
+        <div class="hud-pill">
+          <span>Salah</span>
+          <strong id="hudWrong" style="color: var(--err);">0</strong>
+        </div>
+        <div class="hud-pill score-100">
+          <span>Skor</span>
+          <strong id="hudScore">0 / 100</strong>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="progress-strip">
+      <div class="progress-meta">
+        <span id="progressText">Dijawab: 0 dari 40 soal (0%)</span>
+        <span id="gradeLabel">Perbandingan Nilai: 0 / 100</span>
+      </div>
+      <div class="progress-bar-track">
+        <div class="progress-bar-fill" id="progressBar"></div>
+      </div>
+    </section>
+
+    <div class="filter-bar" id="filterBar" role="tablist" aria-label="Filter Materi Informatika"></div>
+
+    <div class="main-grid">
+      <section class="question-card" id="questionCard">
+        <div class="q-header">
+          <div class="q-badges">
+            <span class="q-num" id="qNum">Soal 1 / 40</span>
+            <span class="q-type" id="qType">Pilihan Ganda</span>
+          </div>
+          <span class="q-topic" id="qTopic">Materi</span>
+        </div>
+        <p class="q-prompt" id="qPrompt">Memuat soal...</p>
+        <div class="options-list" id="optionsList"></div>
+
+        <div class="feedback-box" id="feedbackBox" aria-live="polite">
+          <div class="feedback-title" id="feedbackTitle"></div>
+          <p class="feedback-desc" id="feedbackDesc"></p>
+        </div>
+
+        <div class="q-footer">
+          <button class="btn" id="prevBtn" type="button">← Sebelumnya</button>
+          <div style="display:flex; gap:10px; flex-wrap:wrap;">
+            <button class="btn" id="summaryToggleBtn" type="button">Rekap Nilai (0/100)</button>
+            <button class="btn btn-primary" id="nextBtn" type="button">Berikutnya →</button>
+          </div>
+        </div>
+      </section>
+
+      <aside class="nav-card">
+        <h2>Navigasi 40 Soal</h2>
+        <div class="q-grid" id="qGrid"></div>
+        <div class="legend">
+          <div class="legend-item"><span class="swatch" style="background:var(--ok-bg);border-color:var(--ok);"></span> Jawaban Benar</div>
+          <div class="legend-item"><span class="swatch" style="background:var(--err-bg);border-color:var(--err);"></span> Jawaban Salah</div>
+          <div class="legend-item"><span class="swatch" style="background:var(--surface);"></span> Belum Dijawab</div>
+        </div>
+        <button class="btn btn-danger-outline" id="resetBtn" type="button" style="width:100%;">Ulangi dari Awal</button>
+      </aside>
+    </div>
+
+    <section class="summary-card" id="summaryCard">
+      <h2 style="margin:0 0 6px;">Rekapitulasi &amp; Perbandingan Skor (0 / 100)</h2>
+      <p style="margin:0; color:var(--muted); font-size:0.9rem;">
+        Rumus nilai: <code>(Jumlah Benar ÷ 40) × 100</code>. Nilai diperbarui seketika setiap kali kamu menjawab soal.
+      </p>
+
+      <div class="summary-grid">
+        <div class="stat-box">
+          <small>Skor Akhir (Skala 100)</small>
+          <strong id="sumScore100" style="color:var(--accent);">0.0 / 100</strong>
+        </div>
+        <div class="stat-box">
+          <small>Ketepatan Jawaban</small>
+          <strong id="sumRatio">0 / 40</strong>
+        </div>
+        <div class="stat-box">
+          <small>Predikat Capaian</small>
+          <strong id="sumPredicate">Belum Mulai</strong>
+        </div>
+      </div>
+
+      <h3 style="margin:0 0 10px; font-size:0.95rem;">Capaian per Topik Materi Informatika</h3>
+      <div class="topic-breakdown" id="topicBreakdown"></div>
+    </section>
+  </main>
+
+  <script>
+    const TOPICS = [
+      { id: "all", label: "Semua Materi (40)" },
+      { id: "bk", label: "1. Berpikir Komputasional (1–9)" },
+      { id: "sort_search", label: "2. Sorting & Searching (10–14)" },
+      { id: "tik_office", label: "3. Aplikasi Perkantoran & Integrasi (15–27)" },
+      { id: "siskom", label: "4. Sistem Komputer (28–40)" }
+    ];
+
+    const QUESTIONS = [
+      // BAGIAN 1: Berpikir Komputasional, Pengurutan, dan Pencarian (No. 1 - 14)
+      {
+        id: 1,
+        type: "Pilihan Ganda",
+        topic: "bk",
+        topicLabel: "1. Berpikir Komputasional (Penerapan Terpadu)",
+        prompt: "Berpikir komputasional (Computational Thinking) dalam bidang Informatika paling tepat didefinisikan sebagai...",
+        options: [
+          "Kemampuan merakit perangkat keras komputer secara mandiri",
+          "Metode penyelesaian masalah menggunakan logika, sistematis, dan abstraksi yang dapat diterapkan manusia maupun komputer",
+          "Kebiasaan menggunakan aplikasi perkantoran untuk menyelesaikan tugas sekolah",
+          "Proses menghafal seluruh bahasa pemrograman agar bisa membuat aplikasi"
+        ],
+        answer: 1,
+        explanation: "Berpikir komputasional adalah metode pemecahan masalah secara logis, sistematis, dan terstruktur dengan 4 pilar utama (dekomposisi, pengenalan pola, abstraksi, dan algoritma)."
+      },
+      {
+        id: 2,
+        type: "Pilihan Ganda",
+        topic: "bk",
+        topicLabel: "1. Berpikir Komputasional (Dekomposisi)",
+        prompt: "Panitia pensi sekolah membagi tugas besar persiapan acara menjadi sub-tim acara, perlengkapan, konsumsi, dan publikasi agar mudah dikelola. Penerapan pilar berpikir komputasional ini disebut...",
+        options: [
+          "Abstraksi",
+          "Pengenalan Pola",
+          "Dekomposisi",
+          "Algoritma"
+        ],
+        answer: 2,
+        explanation: "Dekomposisi adalah proses memecah permasalahan besar dan kompleks menjadi bagian-bagian kecil yang lebih sederhana dan mudah dikelola."
+      },
+      {
+        id: 3,
+        type: "Pilihan Ganda",
+        topic: "bk",
+        topicLabel: "1. Berpikir Komputasional (Pengenalan Pola)",
+        prompt: "Seorang siswa memperhatikan bahwa setiap esai yang baik selalu memiliki struktur pendahuluan (ide pokok), paragraf penjelas, dan penutup, sehingga ia memakai kerangka yang sama untuk tugas berikutnya. Hal ini menerapkan pilar...",
+        options: [
+          "Pengenalan Pola",
+          "Dekomposisi",
+          "Abstraksi",
+          "Algoritma"
+        ],
+        answer: 0,
+        explanation: "Pengenalan pola adalah mencari kesamaan karakteristik atau struktur berulang antarbagian masalah agar solusi yang sudah teruji dapat digunakan kembali."
+      },
+      {
+        id: 4,
+        type: "Pilihan Ganda",
+        topic: "bk",
+        topicLabel: "1. Berpikir Komputasional (Abstraksi)",
+        prompt: "Saat membuat sistem pendaftaran siswa baru, panitia hanya meminta data penting seperti nama lengkap, NISN, asal sekolah, dan nilai rapor, serta mengabaikan hobi atau warna kesukaan. Proses penyaringan informasi krusial ini disebut...",
+        options: [
+          "Dekomposisi",
+          "Pengenalan Pola",
+          "Abstraksi",
+          "Sorting"
+        ],
+        answer: 2,
+        explanation: "Abstraksi adalah menyederhanakan masalah dengan memfokuskan diri hanya pada informasi atau atribut penting yang relevan dan mengabaikan detail yang tidak diperlukan."
+      },
+      {
+        id: 5,
+        type: "Pilihan Ganda",
+        topic: "bk",
+        topicLabel: "1. Berpikir Komputasional (Abstraksi)",
+        prompt: "Peta jalur kereta komuter (KRL) hanya menampilkan garis lintasan berwarna, nama stasiun, dan titik transit tanpa menggambar bentuk gedung, sungai, atau pepohonan di sekitarnya. Peta tersebut merupakan contoh nyata penerapan...",
+        options: [
+          "Algoritma sekuensial",
+          "Abstraksi informasi",
+          "Dekomposisi masalah",
+          "Pencarian biner"
+        ],
+        answer: 1,
+        explanation: "Peta KRL menyaring detail geografis yang tidak relevan bagi penumpang kereta dan hanya menampilkan informasi inti (rute & stasiun), yang merupakan konsep abstraksi."
+      },
+      {
+        id: 6,
+        type: "Pilihan Ganda",
+        topic: "bk",
+        topicLabel: "1. Berpikir Komputasional (Algoritma)",
+        prompt: "Sekumpulan instruksi atau langkah-langkah berurutan (sekuensial) yang logis dan sistematis untuk menyelesaikan suatu permasalahan disebut...",
+        options: [
+          "Struktur data",
+          "Dekomposisi",
+          "Algoritma",
+          "Abstraksi"
+        ],
+        answer: 2,
+        explanation: "Algoritma merupakan urutan langkah logis dan terstruktur yang disusun secara sistematis untuk mencapai solusi dari suatu masalah."
+      },
+      {
+        id: 7,
+        type: "Pilihan Ganda",
+        topic: "bk",
+        topicLabel: "1. Berpikir Komputasional (Notasi Algoritma)",
+        prompt: "Penulisan algoritma yang menyerupai struktur kode bahasa pemrograman namun lebih ringkas dan mudah dibaca manusia (biasanya memuat judul, deklarasi, dan deskripsi langkah) disebut...",
+        options: [
+          "Flowchart (Bagan Alir)",
+          "Pseudocode",
+          "Kalimat deskriptif",
+          "Bahasa mesin biner"
+        ],
+        answer: 1,
+        explanation: "Pseudocode adalah notasi algoritma yang mirip dengan bahasa pemrograman tingkat tinggi tetapi tidak terikat aturan sintaks compiler tertentu."
+      },
+      {
+        id: 8,
+        type: "Pilihan Ganda",
+        topic: "bk",
+        topicLabel: "1. Berpikir Komputasional (Struktur Data)",
+        prompt: "Struktur data linier yang menerapkan prinsip LIFO (Last In, First Out), di mana elemen yang terakhir masuk akan menjadi elemen pertama yang keluar (seperti tumpukan piring), adalah...",
+        options: [
+          "Queue",
+          "Array",
+          "Stack",
+          "Tree"
+        ],
+        answer: 2,
+        explanation: "Stack (tumpukan) bekerja dengan prinsip LIFO (Last In, First Out); penambahan dan penghapusan data dilakukan pada satu ujung teratas (top)."
+      },
+      {
+        id: 9,
+        type: "Pilihan Ganda",
+        topic: "bk",
+        topicLabel: "1. Berpikir Komputasional (Penerapan Terpadu & Struktur Data)",
+        prompt: "Sistem antrean loket tiket bioskop melayani pelanggan yang datang lebih awal terlebih dahulu. Dalam informatika, prinsip FIFO (First In, First Out) ini diimplementasikan menggunakan struktur data...",
+        options: [
+          "Stack",
+          "Queue",
+          "Tree",
+          "Linked List melingkar"
+        ],
+        answer: 1,
+        explanation: "Queue (antrean) bekerja dengan prinsip FIFO (First In, First Out): elemen masuk dari belakang (rear) dan keluar dari depan (front)."
+      },
+      {
+        id: 10,
+        type: "Pilihan Ganda",
+        topic: "sort_search",
+        topicLabel: "2. Sorting & Searching (Algoritma Pengurutan)",
+        prompt: "Algoritma pengurutan yang bekerja dengan cara membandingkan dua elemen yang bersebelahan dan menukarnya jika urutannya salah secara berulang hingga seluruh daftar terurut disebut...",
+        options: [
+          "Bubble Sort",
+          "Selection Sort",
+          "Insertion Sort",
+          "Binary Sort"
+        ],
+        answer: 0,
+        explanation: "Bubble Sort membandingkan elemen berpasangan yang bersebelahan dan menukar posisinya hingga elemen terbesar/terkecil mengapung ke ujung daftar."
+      },
+      {
+        id: 11,
+        type: "Pilihan Ganda",
+        topic: "sort_search",
+        topicLabel: "2. Sorting & Searching (Algoritma Pengurutan)",
+        prompt: "Saat bermain kartu remi, seseorang mengambil satu kartu baru lalu menyisipkannya ke posisi yang tepat di antara kartu-kartu yang sudah tersusun rapi di tangan kirinya. Cara kerja ini serupa dengan algoritma...",
+        options: [
+          "Bubble Sort",
+          "Insertion Sort",
+          "Selection Sort",
+          "Linear Search"
+        ],
+        answer: 1,
+        explanation: "Insertion Sort mengambil satu elemen pada satu waktu dan menyisipkannya ke posisi yang sesuai pada bagian daftar yang sudah terurut."
+      },
+      {
+        id: 12,
+        type: "Pilihan Ganda",
+        topic: "sort_search",
+        topicLabel: "2. Sorting & Searching (Algoritma Pengurutan)",
+        prompt: "Diberikan daftar angka acak: [29, 10, 14, 37, 13]. Pada iterasi pertama Selection Sort secara ascending (kecil ke besar), angka terkecil dicari dari seluruh daftar lalu ditukar dengan elemen paling depan. Susunan daftar setelah iterasi pertama adalah...",
+        options: [
+          "[10, 29, 14, 37, 13]",
+          "[10, 13, 14, 29, 37]",
+          "[29, 10, 14, 13, 37]",
+          "[13, 10, 14, 37, 29]"
+        ],
+        answer: 0,
+        explanation: "Selection Sort mencari nilai minimum (10) dan menukarnya dengan elemen indeks pertama (29), sehingga menghasilkan [10, 29, 14, 37, 13]."
+      },
+      {
+        id: 13,
+        type: "Pilihan Ganda",
+        topic: "sort_search",
+        topicLabel: "2. Sorting & Searching (Algoritma Pencarian)",
+        prompt: "Algoritma pencarian yang memeriksa setiap elemen dalam daftar satu per satu secara berurutan dari awal hingga akhir sampai data yang dicari ditemukan disebut...",
+        options: [
+          "Binary Search",
+          "Linear Search",
+          "Bubble Search",
+          "Tree Search"
+        ],
+        answer: 1,
+        explanation: "Linear Search (pencarian beruntun) mengecek tiap elemen dari awal sampai akhir dan dapat digunakan meskipun data belum terurut."
+      },
+      {
+        id: 14,
+        type: "Pilihan Ganda",
+        topic: "sort_search",
+        topicLabel: "2. Sorting & Searching (Algoritma Pencarian)",
+        prompt: "Syarat mutlak yang harus dipenuhi oleh sekumpulan data agar dapat dicari menggunakan algoritma Binary Search adalah...",
+        options: [
+          "Jumlah data harus merupakan bilangan genap",
+          "Data harus sudah dalam keadaan terurut (ascending atau descending)",
+          "Data tidak boleh memiliki angka nol",
+          "Data harus disimpan dalam struktur Stack"
+        ],
+        answer: 1,
+        explanation: "Binary Search membagi ruang pencarian menjadi dua bagian berdasarkan nilai tengah, sehingga hanya bekerja valid jika data sudah terurut."
+      },
+
+      // BAGIAN 2: TIK / Aplikasi Perkantoran & Integrasi (No. 15 - 27)
+      {
+        id: 15,
+        type: "Pilihan Ganda",
+        topic: "tik_office",
+        topicLabel: "3. Aplikasi Perkantoran (Pengolah Kata)",
+        prompt: "Aplikasi perkantoran yang fungsi utamanya digunakan untuk membuat surat resmi, laporan narasi, tabel sederhana, serta menyisipkan variasi teks (WordArt) adalah...",
+        options: [
+          "Microsoft Excel",
+          "Microsoft PowerPoint",
+          "Microsoft Word",
+          "Google Sheets"
+        ],
+        answer: 2,
+        explanation: "Microsoft Word adalah aplikasi pengolah kata (word processor) yang dirancang untuk penyusunan dokumen teks dan surat-menyurat."
+      },
+      {
+        id: 16,
+        type: "Pilihan Ganda",
+        topic: "tik_office",
+        topicLabel: "3. Aplikasi Perkantoran (Pengolah Angka)",
+        prompt: "Seorang bendahara kelas ingin membuat laporan kas bulanan, menghitung total pemasukan secara otomatis, serta menyajikan perbandingan pengeluaran dalam bentuk diagram batang. Aplikasi paling tepat untuk tugas ini adalah...",
+        options: [
+          "Aplikasi Pengolah Kata (Word / Docs)",
+          "Aplikasi Pengolah Angka (Excel / Sheets)",
+          "Aplikasi Pengolah Presentasi (PowerPoint / Slides)",
+          "Aplikasi Pengolah Gambar"
+        ],
+        answer: 1,
+        explanation: "Aplikasi pengolah angka (spreadsheet) seperti Microsoft Excel dan Google Sheets unggul dalam perhitungan otomatis, fungsi logika, dan pembuatan grafik."
+      },
+      {
+        id: 17,
+        type: "Pilihan Ganda",
+        topic: "tik_office",
+        topicLabel: "3. Aplikasi Perkantoran (Pengolah Presentasi)",
+        prompt: "Fitur utama yang membedakan aplikasi pengolah presentasi (seperti Microsoft PowerPoint dan Google Slides) dari pengolah kata adalah kemampuannya dalam...",
+        options: [
+          "Menghitung rumus statistik kompleks dalam ribuan sel",
+          "Menyajikan poin informasi visual per slide dengan dukungan animasi, transisi, audio, dan video",
+          "Membuat database relasional berskala besar",
+          "Mengompilasi kode program menjadi aplikasi desktop"
+        ],
+        answer: 1,
+        explanation: "Aplikasi presentasi berfokus pada penyampaian gagasan visual berbasis slide yang interaktif dengan dukungan multimedia dan animasi."
+      },
+      {
+        id: 18,
+        type: "Pilihan Ganda",
+        topic: "tik_office",
+        topicLabel: "3. Integrasi Aplikasi (Mail Merge)",
+        prompt: "Panitia OSIS ingin mencetak 150 undangan rapat dengan isi surat yang sama persis, tetapi nama penerima, kelas, dan nomor surat berbeda-beda sesuai data di Excel. Fitur integrasi yang paling efisien digunakan pada Microsoft Word adalah...",
+        options: [
+          "Track Changes",
+          "Mail Merge",
+          "SmartArt",
+          "Watermark"
+        ],
+        answer: 1,
+        explanation: "Mail Merge menggabungkan satu templat dokumen Word dengan sumber data penerima (seperti tabel Excel) untuk menghasilkan dokumen massal secara otomatis."
+      },
+      {
+        id: 19,
+        type: "Pilihan Ganda",
+        topic: "tik_office",
+        topicLabel: "3. Integrasi Aplikasi (Langkah Mail Merge)",
+        prompt: "Pada fitur Mail Merge di Microsoft Word, urutan langkah yang benar untuk menghubungkan dokumen surat dengan file daftar penerima yang sudah dibuat di Microsoft Excel adalah...",
+        options: [
+          "Insert > Chart > Select Data",
+          "Mailings > Select Recipients > Use an Existing List",
+          "References > Insert Citation > Add New Source",
+          "Layout > Breaks > Next Page"
+        ],
+        answer: 1,
+        explanation: "Tab Mailings > Select Recipients > Use an Existing List digunakan untuk memilih file database Excel yang sudah ada sebagai sumber data Mail Merge."
+      },
+      {
+        id: 20,
+        type: "Pilihan Ganda",
+        topic: "tik_office",
+        topicLabel: "3. Integrasi Aplikasi (Mail Merge Field)",
+        prompt: "Setelah sumber data Excel berhasil ditautkan ke dokumen Word dalam proses Mail Merge, tombol menu yang diklik untuk menempatkan kolom seperti «Nama» atau «Jabatan» ke posisi teks surat adalah...",
+        options: [
+          "Insert Merge Field",
+          "Start Mail Merge",
+          "Check for Errors",
+          "Address Block"
+        ],
+        answer: 0,
+        explanation: "Insert Merge Field menampilkan daftar nama kolom (header) dari tabel Excel untuk disisipkan ke posisi yang diinginkan di dalam blangko surat."
+      },
+      {
+        id: 21,
+        type: "Pilihan Ganda",
+        topic: "tik_office",
+        topicLabel: "3. Integrasi Aplikasi (Excel ke PowerPoint)",
+        prompt: "Agar tabel laporan penjualan dari file Excel yang disisipkan ke dalam slide PowerPoint dapat diperbarui secara otomatis saat angka di file Excel asli diubah, langkah integrasi yang tepat adalah...",
+        options: [
+          "Melakukan screenshot pada layar Excel lalu menempelkannya sebagai gambar PNG",
+          "Insert > Object > Create from file > pilih file Excel dan centang kotak Link",
+          "Mengetik ulang seluruh angka secara manual di dalam tabel PowerPoint",
+          "Menyimpan file Excel dalam format PDF terlebih dahulu"
+        ],
+        answer: 1,
+        explanation: "Memilih Insert > Object > Create from file dengan mencentang opsi Link menautkan objek ke file sumber Excel sehingga perubahan data ikut tersinkronisasi."
+      },
+      {
+        id: 22,
+        type: "Pilihan Ganda",
+        topic: "tik_office",
+        topicLabel: "3. Integrasi Aplikasi (Excel ke Word - Grafik)",
+        prompt: "Ketika pengguna menyisipkan grafik di Microsoft Word melalui menu Insert > Chart, jendela spreadsheet kecil langsung terbuka untuk mengisi data grafik. Hal ini menunjukkan adanya...",
+        options: [
+          "Konflik perangkat lunak antara Word dan Excel",
+          "Integrasi tertanam (embedded integration) antara pengolah kata dan pengolah angka",
+          "Proses penghapusan otomatis file Excel di komputer",
+          "Perubahan fungsi Word menjadi sistem operasi"
+        ],
+        answer: 1,
+        explanation: "Fitur Chart di Word terintegrasi langsung dengan mesin lembar kerja Excel untuk mengelola data numerik yang membentuk grafik."
+      },
+      {
+        id: 23,
+        type: "Pilihan Ganda",
+        topic: "tik_office",
+        topicLabel: "3. Evaluasi Integrasi Perkantoran",
+        prompt: "Manfaat utama dari penerapan integrasi antaraplikasi perkantoran (Word, Excel, dan PowerPoint) dalam penyusunan laporan kerja adalah...",
+        options: [
+          "Membuat ukuran file menjadi sangat besar sehingga memenuhi penyimpanan",
+          "Menghemat waktu pengerjaan, menjaga konsistensi data, dan mengurangi risiko salah ketik berulang",
+          "Menghilangkan kebutuhan akan sistem operasi pada komputer",
+          "Mencegah pengguna lain membuka dokumen secara permanen"
+        ],
+        answer: 1,
+        explanation: "Integrasi memungkinkan satu sumber data dipakai lintas aplikasi sehingga efisien waktu, konsisten, dan meminimalkan human error."
+      },
+      {
+        id: 24,
+        type: "Pilihan Ganda",
+        topic: "tik_office",
+        topicLabel: "3. Evaluasi Integrasi Perkantoran",
+        prompt: "Seorang siswa menautkan (Link) tabel Excel ke slide PowerPoint. Namun, saat file PowerPoint tersebut disalin sendirian ke flashdisk untuk dipresentasikan di komputer lain tanpa menyertakan file Excel-nya, risiko yang terjadi adalah...",
+        options: [
+          "Slide PowerPoint tidak bisa dibuka sama sekali",
+          "Tautan (link) ke file sumber Excel terputus sehingga data tidak dapat diperbarui secara otomatis",
+          "Komputer tujuan akan mengalami kerusakan perangkat keras",
+          "Seluruh animasi pada PowerPoint berubah menjadi teks biasa"
+        ],
+        answer: 1,
+        explanation: "Objek yang ditautkan (linked) bergantung pada lokasi jalur file sumber; jika file sumber tidak ikut dipindahkan, pembaruan otomatis tidak dapat menemukan sumbernya."
+      },
+      {
+        id: 25,
+        type: "Pilihan Ganda",
+        topic: "tik_office",
+        topicLabel: "3. Integrasi Aplikasi (Studi Kasus)",
+        prompt: "Dalam sebuah tim proyek, bagian keuangan mengolah data anggaran di Excel, bagian sekretaris menyusun proposal di Word, dan ketua tim menyiapkan bahan paparan di PowerPoint. Kombinasi integrasi terbaik agar ketiganya selaras adalah...",
+        options: [
+          "Membuat satu tabel induk anggaran di Excel, lalu menautkan grafik/tabelnya ke proposal Word dan slide PowerPoint",
+          "Masing-masing anggota mengetik ulang angka anggaran secara terpisah di aplikasinya sendiri",
+          "Mengubah semua dokumen menjadi file audio sebelum digabungkan",
+          "Hanya menggunakan Notepad untuk seluruh kebutuhan proyek"
+        ],
+        answer: 0,
+        explanation: "Menjadikan Excel sebagai pusat data tunggal lalu mengintegrasikannya ke Word dan PowerPoint menjamin keselarasan angka di semua dokumen."
+      },
+      {
+        id: 26,
+        type: "Pilihan Ganda",
+        topic: "tik_office",
+        topicLabel: "3. Integrasi Aplikasi (Perbedaan Embed vs Link)",
+        prompt: "Perbedaan mendasar antara menyisipkan objek Excel ke dokumen lain dengan opsi 'Embed' (tanpa centang Link) dibandingkan dengan opsi 'Link' adalah...",
+        options: [
+          "Embed menyimpan salinan data di dalam dokumen tujuan tanpa terhubung lagi ke file asli, sedangkan Link tetap terhubung dengan file sumber",
+          "Embed hanya bisa digunakan untuk gambar, sedangkan Link hanya untuk suara",
+          "Link tidak memerlukan aplikasi Excel sama sekali, sedangkan Embed wajib terhubung internet",
+          "Tidak ada perbedaan fungsi di antara keduanya"
+        ],
+        answer: 0,
+        explanation: "Pada metode Embed, data menjadi bagian mandiri di dalam dokumen tujuan; sedangkan pada Link, dokumen hanya menyimpan tautan ke file eksternal."
+      },
+      {
+        id: 27,
+        type: "Pilihan Ganda",
+        topic: "tik_office",
+        topicLabel: "3. Evaluasi Integrasi Perkantoran",
+        prompt: "Sebelum menjalankan perintah Finish & Merge pada Mail Merge, fitur 'Preview Results' di Microsoft Word sangat penting digunakan untuk...",
+        options: [
+          "Menghapus seluruh baris data kosong di Microsoft Excel",
+          "Memeriksa tampilan hasil penggabungan data tiap penerima agar tidak ada kesalahan tata letak atau salah kolom",
+          "Mengubah format file Word menjadi spreadsheet",
+          "Mengunci dokumen dengan kata sandi"
+        ],
+        answer: 1,
+        explanation: "Preview Results menampilkan pratinjau langsung data aktual dari Excel di dalam surat Word sehingga pengguna bisa memverifikasi keakuratannya sebelum mencetak."
+      },
+
+      // BAGIAN 3: Sistem Komputer (No. 28 - 40)
+      {
+        id: 28,
+        type: "Pilihan Ganda",
+        topic: "siskom",
+        topicLabel: "4. Sistem Komputer (Komponen Utama)",
+        prompt: "Sistem komputer dapat beroperasi dan menghasilkan informasi yang bermanfaat hanya jika tiga komponen utamanya saling berinteraksi. Ketiga komponen utama tersebut adalah...",
+        options: [
+          "Monitor, CPU, dan Printer",
+          "Hardware, Software, dan Brainware",
+          "Windows, Linux, dan Mac OS",
+          "RAM, ROM, dan Harddisk"
+        ],
+        answer: 1,
+        explanation: "Tiga pilar utama sistem komputer adalah Hardware (perangkat keras), Software (perangkat lunak), dan Brainware (pengguna/manusia)."
+      },
+      {
+        id: 29,
+        type: "Pilihan Ganda",
+        topic: "siskom",
+        topicLabel: "4. Sistem Komputer (Keterkaitan Komponen)",
+        prompt: "Sebuah komputer memiliki spesifikasi perangkat keras tercanggih dan sistem operasi terbaru, tetapi tidak ada manusia (brainware) yang mengoperasikan maupun memprogramnya. Kondisi yang terjadi adalah...",
+        options: [
+          "Komputer tetap mampu mengambil keputusan moral dan menjalankan tugas kantor sendiri",
+          "Sistem komputer tidak memiliki tujuan operasi karena tidak ada pengguna yang memberi instruksi dan memanfaatkan hasilnya",
+          "Perangkat lunak akan berubah menjadi perangkat keras",
+          "Komputer otomatis terhubung ke seluruh satelit"
+        ],
+        answer: 1,
+        explanation: "Brainware berperan merancang, mengoperasikan, dan memberi perintah pada sistem; tanpa brainware, hardware dan software tidak memiliki arah penggunaan."
+      },
+      {
+        id: 30,
+        type: "Pilihan Ganda",
+        topic: "siskom",
+        topicLabel: "4. Sistem Komputer (Peran Sistem Operasi)",
+        prompt: "Dalam struktur berlapis sistem komputer, perangkat lunak yang bertindak sebagai jembatan penghubung antara pengguna/aplikasi dengan perangkat keras serta mengelola seluruh sumber daya komputer adalah...",
+        options: [
+          "Aplikasi Pengolah Kata",
+          "Sistem Operasi (Operating System)",
+          "Perangkat Input",
+          "Sistem Bus"
+        ],
+        answer: 1,
+        explanation: "Sistem operasi berfungsi sebagai perantara antara pengguna/aplikasi dan perangkat keras sekaligus menjadi resource manager."
+      },
+      {
+        id: 31,
+        type: "Pilihan Ganda",
+        topic: "siskom",
+        topicLabel: "4. Sistem Komputer (Jenis Perangkat Keras)",
+        prompt: "Komputer berkinerja sangat tinggi yang dirancang khusus untuk melayani permintaan data serta menyediakan layanan bagi komputer-komputer klien lain di dalam sebuah jaringan disebut...",
+        options: [
+          "Wearable Computer",
+          "Personal Computer (PC)",
+          "Server",
+          "Kalkulator ilmiah"
+        ],
+        answer: 2,
+        explanation: "Server adalah komputer yang dioptimalkan untuk mengelola sumber daya jaringan dan menyediakan layanan bagi komputer klien."
+      },
+      {
+        id: 32,
+        type: "Pilihan Ganda",
+        topic: "siskom",
+        topicLabel: "4. Interaksi Manusia & Komputer (GUI)",
+        prompt: "Jenis antarmuka pengguna yang memudahkan orang awam mengoperasikan komputer melalui elemen visual seperti ikon, jendela, menu, tombol, dan kotak centang (checkbox) disebut...",
+        options: [
+          "CLI (Command Line Interface)",
+          "GUI (Graphical User Interface)",
+          "BIOS Interface",
+          "Assembly Interface"
+        ],
+        answer: 1,
+        explanation: "GUI (Graphical User Interface) memanfaatkan komponen grafis visual (ikon, menu, tombol) agar interaksi terasa intuitif dan ramah pengguna."
+      },
+      {
+        id: 33,
+        type: "Pilihan Ganda",
+        topic: "siskom",
+        topicLabel: "4. Interaksi Manusia & Komputer (CLI)",
+        prompt: "Seorang administrator server Linux lebih memilih berinteraksi dengan sistem menggunakan baris perintah teks di terminal dibandingkan tampilan grafis. Jenis antarmuka ini disebut...",
+        options: [
+          "GUI (Graphical User Interface)",
+          "CLI (Command Line Interface)",
+          "Voice User Interface",
+          "Touchscreen Interface"
+        ],
+        answer: 1,
+        explanation: "CLI (Command Line Interface) adalah antarmuka berbasis teks di mana pengguna mengetikkan perintah spesifik untuk dieksekusi sistem."
+      },
+      {
+        id: 34,
+        type: "Pilihan Ganda",
+        topic: "siskom",
+        topicLabel: "4. Interaksi Manusia & Komputer (Perbandingan GUI vs CLI)",
+        prompt: "Alasan utama mengapa antarmuka CLI sering lebih disukai oleh teknisi atau administrator server dibandingkan GUI untuk tugas administrasi jarak jauh adalah...",
+        options: [
+          "CLI menampilkan banyak animasi warna-warni yang menarik",
+          "CLI lebih ringan dalam penggunaan memori/bandwidth dan memungkinkan otomatisasi perintah secara cepat",
+          "CLI tidak memerlukan keyboard untuk mengetik perintah",
+          "CLI hanya bisa berjalan pada smartwatch"
+        ],
+        answer: 1,
+        explanation: "CLI tidak membebani sumber daya grafis sehingga jauh lebih ringan, cepat, dan mudah diotomatisasi melalui skrip perintah."
+      },
+      {
+        id: 35,
+        type: "Pilihan Ganda",
+        topic: "siskom",
+        topicLabel: "4. Interaksi Manusia & Komputer (Audio & Video)",
+        prompt: "Penggunaan asisten virtual pada ponsel pintar untuk membuka aplikasi atau mencari informasi hanya dengan ucapan suara merupakan bentuk interaksi manusia dan komputer berbasis...",
+        options: [
+          "Audio (pengenalan suara melalui mikrofon)",
+          "CLI berbasis teks",
+          "Perangkat keluaran cetak",
+          "Kartu berlubang (punch card)"
+        ],
+        answer: 0,
+        explanation: "Interaksi audio memanfaatkan perangkat input mikrofon dan teknologi pengenalan suara (speech recognition) untuk menerjemahkan ucapan menjadi perintah."
+      },
+      {
+        id: 36,
+        type: "Pilihan Ganda",
+        topic: "siskom",
+        topicLabel: "4. Interaksi Manusia & Komputer (Perangkat Input)",
+        prompt: "Perangkat keras berikut ini yang seluruhnya berfungsi sebagai media input dalam interaksi manusia dan komputer adalah...",
+        options: [
+          "Monitor, Printer, dan Speaker",
+          "Keyboard, Mouse, Touchpad, dan Joystick",
+          "Proyektor, Plotter, dan Headphone",
+          "RAM, ROM, dan ALU"
+        ],
+        answer: 1,
+        explanation: "Keyboard, mouse, touchpad, dan joystick bertugas memasukkan sinyal/perintah dari pengguna ke dalam sistem komputer."
+      },
+      {
+        id: 37,
+        type: "Pilihan Ganda",
+        topic: "siskom",
+        topicLabel: "4. Arsitektur Von Neumann (Alur Pemrosesan)",
+        prompt: "Urutan alur kerja dasar pemrosesan data pada komputer berdasarkan arsitektur Von Neumann adalah...",
+        options: [
+          "Output → Processing → Input",
+          "Input → Processing (CPU & Memori) → Output",
+          "Processing → Output → Input",
+          "Storage → Output → Decode"
+        ],
+        answer: 1,
+        explanation: "Data masuk melalui perangkat Input, diolah oleh unit pemrosesan (CPU bersama Memori), lalu hasilnya disajikan melalui perangkat Output."
+      },
+      {
+        id: 38,
+        type: "Pilihan Ganda",
+        topic: "siskom",
+        topicLabel: "4. Arsitektur Von Neumann (CPU: CU & ALU)",
+        prompt: "Di dalam CPU (Central Processing Unit), bagian yang bertugas melakukan seluruh operasi perhitungan matematika (tambah, kurang, kali, bagi) serta perbandingan logika adalah...",
+        options: [
+          "Control Unit (CU)",
+          "Arithmetic Logic Unit (ALU)",
+          "Read Only Memory (ROM)",
+          "Sistem Bus"
+        ],
+        answer: 1,
+        explanation: "ALU (Arithmetic Logic Unit) mengeksekusi operasi aritmatika dan logika, sedangkan Control Unit (CU) mengatur kendali aliran instruksi."
+      },
+      {
+        id: 39,
+        type: "Pilihan Ganda",
+        topic: "siskom",
+        topicLabel: "4. Arsitektur Von Neumann (Memori Utama)",
+        prompt: "Perbedaan fungsi utama antara RAM dan ROM pada memori utama komputer adalah...",
+        options: [
+          "RAM menyimpan data secara permanen meskipun listrik mati, sedangkan ROM bersifat sementara",
+          "RAM menyimpan data/program secara sementara saat komputer bekerja, sedangkan ROM menyimpan instruksi dasar secara permanen",
+          "RAM adalah perangkat output, sedangkan ROM adalah perangkat input",
+          "RAM terletak di dalam monitor, sedangkan ROM terletak di keyboard"
+        ],
+        answer: 1,
+        explanation: "RAM bersifat sementara (volatile) untuk menampung program yang sedang berjalan, sedangkan ROM bersifat permanen (non-volatile) untuk instruksi dasar booting."
+      },
+      {
+        id: 40,
+        type: "Pilihan Ganda",
+        topic: "siskom",
+        topicLabel: "4. Arsitektur Von Neumann (Siklus Instruksi Mesin)",
+        prompt: "Tahapan siklus instruksi mesin yang dijalankan oleh CPU secara berurutan untuk memproses satu perintah program adalah...",
+        options: [
+          "Execute → Fetch → Write Back → Decode",
+          "Fetch (mengambil) → Decode (menerjemahkan) → Execute (mengeksekusi) → Write Back (menyimpan hasil)",
+          "Decode → Write Back → Fetch → Execute",
+          "Write Back → Execute → Decode → Fetch"
+        ],
+        answer: 1,
+        explanation: "Siklus instruksi CPU dimulai dari mengambil instruksi dari memori (Fetch), menerjemahkan kode instruksi (Decode), menjalankan perintah (Execute), dan menuliskan hasilnya (Write Back)."
+      }
+    ];
+
+    const state = {
+      filter: "all",
+      currentIndex: 0,
+      answers: {}
+    };
+
+    const el = {
+      hudCorrect: document.getElementById("hudCorrect"),
+      hudWrong: document.getElementById("hudWrong"),
+      hudScore: document.getElementById("hudScore"),
+      progressText: document.getElementById("progressText"),
+      gradeLabel: document.getElementById("gradeLabel"),
+      progressBar: document.getElementById("progressBar"),
+      filterBar: document.getElementById("filterBar"),
+      questionCard: document.getElementById("questionCard"),
+      qNum: document.getElementById("qNum"),
+      qType: document.getElementById("qType"),
+      qTopic: document.getElementById("qTopic"),
+      qPrompt: document.getElementById("qPrompt"),
+      optionsList: document.getElementById("optionsList"),
+      feedbackBox: document.getElementById("feedbackBox"),
+      feedbackTitle: document.getElementById("feedbackTitle"),
+      feedbackDesc: document.getElementById("feedbackDesc"),
+      prevBtn: document.getElementById("prevBtn"),
+      nextBtn: document.getElementById("nextBtn"),
+      qGrid: document.getElementById("qGrid"),
+      resetBtn: document.getElementById("resetBtn"),
+      summaryToggleBtn: document.getElementById("summaryToggleBtn"),
+      summaryCard: document.getElementById("summaryCard"),
+      sumScore100: document.getElementById("sumScore100"),
+      sumRatio: document.getElementById("sumRatio"),
+      sumPredicate: document.getElementById("sumPredicate"),
+      topicBreakdown: document.getElementById("topicBreakdown")
+    };
+
+    const LETTERS = ["A", "B", "C", "D"];
+
+    function typesetMath(element) {
+      if (typeof renderMathInElement === "function") {
+        renderMathInElement(element, {
+          delimiters: [
+            { left: "$$", right: "$$", display: true },
+            { left: "$", right: "$", display: false }
+          ],
+          throwOnError: false
+        });
+      }
+    }
+
+    function getFilteredQuestions() {
+      if (state.filter === "all") return QUESTIONS;
+      return QUESTIONS.filter((q) => q.topic === state.filter);
+    }
+
+    function computeStats() {
+      const total = QUESTIONS.length;
+      let correct = 0;
+      let wrong = 0;
+
+      for (const q of QUESTIONS) {
+        if (state.answers[q.id] !== undefined) {
+          if (state.answers[q.id] === q.answer) correct++;
+          else wrong++;
+        }
+      }
+
+      const answered = correct + wrong;
+      const score100 = Number(((correct / total) * 100).toFixed(1));
+      const pctAnswered = Math.round((answered / total) * 100);
+
+      let predicate = "Perlu Latihan Lanjut";
+      if (answered === 0) predicate = "Belum Dijawab";
+      else if (score100 >= 85) predicate = "Sangat Baik";
+      else if (score100 >= 75) predicate = "Tercapai (KKTP)";
+      else if (score100 >= 60) predicate = "Cukup";
+
+      return { total, correct, wrong, answered, score100, pctAnswered, predicate };
+    }
+
+    function renderFilters() {
+      el.filterBar.innerHTML = "";
+      TOPICS.forEach((t) => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "filter-btn" + (state.filter === t.id ? " active" : "");
+        btn.textContent = t.label;
+        btn.addEventListener("click", () => {
+          state.filter = t.id;
+          state.currentIndex = 0;
+          render();
+        });
+        el.filterBar.appendChild(btn);
+      });
+    }
+
+    function renderQuestion() {
+      const list = getFilteredQuestions();
+      if (state.currentIndex >= list.length) state.currentIndex = 0;
+      const q = list[state.currentIndex];
+      const globalIndex = QUESTIONS.findIndex((item) => item.id === q.id);
+
+      el.qNum.textContent = `Soal #${globalIndex + 1} (${state.currentIndex + 1}/${list.length})`;
+      el.qType.textContent = q.type;
+      el.qTopic.textContent = q.topicLabel;
+      el.qPrompt.textContent = q.prompt;
+
+      const chosen = state.answers[q.id];
+      const hasAnswered = chosen !== undefined;
+
+      el.optionsList.innerHTML = "";
+      q.options.forEach((optText, idx) => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "option-btn";
+        btn.disabled = hasAnswered;
+
+        if (hasAnswered) {
+          if (idx === q.answer) {
+            btn.classList.add("correct");
+          } else if (idx === chosen && chosen !== q.answer) {
+            btn.classList.add("wrong");
+          } else {
+            btn.classList.add("dimmed");
+          }
+        }
+
+        const keySpan = document.createElement("span");
+        keySpan.className = "opt-key";
+        keySpan.textContent = LETTERS[idx];
+
+        const textSpan = document.createElement("span");
+        textSpan.textContent = optText;
+
+        btn.appendChild(keySpan);
+        btn.appendChild(textSpan);
+
+        btn.addEventListener("click", () => {
+          state.answers[q.id] = idx;
+          render();
+        });
+
+        el.optionsList.appendChild(btn);
+      });
+
+      if (hasAnswered) {
+        const isRight = chosen === q.answer;
+        el.feedbackBox.className = "feedback-box show " + (isRight ? "is-correct" : "is-wrong");
+        el.feedbackTitle.textContent = isRight
+          ? "BENAR — Jawaban kamu tepat!"
+          : `SALAH — Kunci jawaban yang benar adalah ${LETTERS[q.answer]}.`;
+        el.feedbackDesc.textContent = q.explanation;
+      } else {
+        el.feedbackBox.className = "feedback-box";
+        el.feedbackTitle.textContent = "";
+        el.feedbackDesc.textContent = "";
+      }
+
+      el.prevBtn.disabled = state.currentIndex === 0;
+      el.nextBtn.disabled = state.currentIndex === list.length - 1;
+
+      typesetMath(el.questionCard);
+    }
+
+    function renderGrid() {
+      const list = getFilteredQuestions();
+      el.qGrid.innerHTML = "";
+
+      list.forEach((q, idx) => {
+        const globalIdx = QUESTIONS.findIndex((item) => item.id === q.id);
+        const dot = document.createElement("button");
+        dot.type = "button";
+        dot.className = "q-dot";
+        dot.textContent = globalIdx + 1;
+
+        if (idx === state.currentIndex) dot.classList.add("current");
+        if (state.answers[q.id] !== undefined) {
+          dot.classList.add(state.answers[q.id] === q.answer ? "ans-ok" : "ans-err");
+        }
+
+        dot.addEventListener("click", () => {
+          state.currentIndex = idx;
+          renderQuestion();
+          renderGrid();
+        });
+
+        el.qGrid.appendChild(dot);
+      });
+    }
+
+    function renderHudAndSummary() {
+      const stats = computeStats();
+      el.hudCorrect.textContent = `${stats.correct}/${stats.total}`;
+      el.hudWrong.textContent = `${stats.wrong}`;
+      el.hudScore.textContent = `${stats.score100} / 100`;
+
+      el.progressText.textContent = `Dijawab: ${stats.answered} dari ${stats.total} soal (${stats.pctAnswered}%)`;
+      el.gradeLabel.textContent = `Perbandingan Nilai: ${stats.score100} / 100`;
+      el.progressBar.style.width = `${stats.pctAnswered}%`;
+
+      el.sumScore100.textContent = `${stats.score100} / 100`;
+      el.sumRatio.textContent = `${stats.correct} Benar • ${stats.wrong} Salah`;
+      el.sumPredicate.textContent = stats.predicate;
+
+      el.topicBreakdown.innerHTML = "";
+      TOPICS.filter((t) => t.id !== "all").forEach((t) => {
+        const items = QUESTIONS.filter((q) => q.topic === t.id);
+        const rightCount = items.filter((q) => state.answers[q.id] === q.answer).length;
+        const doneCount = items.filter((q) => state.answers[q.id] !== undefined).length;
+        const topicScore = ((rightCount / items.length) * 100).toFixed(0);
+
+        const row = document.createElement("div");
+        row.className = "topic-row";
+        row.innerHTML = `
+          <span>${t.label}</span>
+          <span class="mono"><strong>${rightCount}/${items.length}</strong> (${doneCount} dijawab • ${topicScore}/100)</span>
+        `;
+        el.topicBreakdown.appendChild(row);
+      });
+    }
+
+    function render() {
+      renderFilters();
+      renderQuestion();
+      renderGrid();
+      renderHudAndSummary();
+    }
+
+    el.prevBtn.addEventListener("click", () => {
+      if (state.currentIndex > 0) {
+        state.currentIndex--;
+        renderQuestion();
+        renderGrid();
+      }
+    });
+
+    el.nextBtn.addEventListener("click", () => {
+      const list = getFilteredQuestions();
+      if (state.currentIndex < list.length - 1) {
+        state.currentIndex++;
+        renderQuestion();
+        renderGrid();
+      }
+    });
+
+    el.summaryToggleBtn.addEventListener("click", () => {
+      el.summaryCard.classList.toggle("show");
+      if (el.summaryCard.classList.contains("show")) {
+        el.summaryCard.scrollIntoView({ behavior: "smooth", block: "nearest" });
+      }
+    });
+
+    el.resetBtn.addEventListener("click", () => {
+      state.answers = {};
+      state.currentIndex = 0;
+      render();
+    });
+
+    render();
+    document.addEventListener("DOMContentLoaded", () => {
+      typesetMath(el.questionCard);
+    });
+  </script>
+</body>
+</html>
